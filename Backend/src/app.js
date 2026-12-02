@@ -19,6 +19,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/magasins', magasinRoutes);
 app.use('/api/reservations', reservationRoutes);
 app.use('/api/emprunts', require('./routes/emprunt.routes'));
+app.use('/api/installation', require('./routes/installation.routes'));
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({
