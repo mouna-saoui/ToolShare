@@ -1,11 +1,11 @@
-import {Routes, Route } from "react-router-dom";
-import Login from "./pages/auth/Login";
+import { AuthProvider } from './context/AuthContext';
+import AppRoutes from './routes/AppRoutes';
 
 function App() {
   return (
-      <Routes>
-        <Route path="/login" element={<Login />} />
-      </Routes>
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }
 
