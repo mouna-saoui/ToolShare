@@ -1,10 +1,19 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import AdminLayout from '../layouts/AdminLayout';
+import ClientLayout from '../layouts/ClientLayout';
+import ManagerLayout from '../layouts/ManagerLayout';
 import AdminDashboard from '../pages/admin/AdminDashboard';
 import MagasinsPage from '../pages/admin/MagasinsPage';
 import Login from '../pages/auth/Login';
+import ClientDashboard from '../pages/client/ClientDashboard';
+import ClientMagasinsPage from '../pages/client/MagasinsPage';
+import ReservationsPage from '../pages/client/ReservationsPage';
 import Dashboard from '../pages/dashboard/Dashboard';
+import EmpruntsPage from '../pages/manager/EmpruntsPage';
+import ManagerDashboard from '../pages/manager/ManagerDashboard';
+import ManagerReservationsPage from '../pages/manager/ReservationsPage';
+import RetardsPage from '../pages/manager/RetardsPage';
 
 function PublicOnlyRoute({ children }) {
   const { isAuthenticated, isInitializing } = useAuth();
@@ -46,6 +55,8 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+
+      {/* Admin */}
       <Route
         path="/admin"
         element={
@@ -57,6 +68,36 @@ function AppRoutes() {
         <Route index element={<AdminDashboard />} />
         <Route path="magasins" element={<MagasinsPage />} />
       </Route>
+
+      {/* Manager */}
+      <Route
+        path="/manager"
+        element={
+          <RoleRoute role="GESTIONNAIRE">
+            <ManagerLayout />
+          </RoleRoute>
+        }
+      >
+        <Route index element={<ManagerDashboard />} />
+        <Route path="reservations" element={<ManagerReservationsPage />} />
+        <Route path="emprunts" element={<EmpruntsPage />} />
+        <Route path="retards" element={<RetardsPage />} />
+      </Route>
+
+      {/* Client */}
+      <Route
+        path="/client"
+        element={
+          <RoleRoute role="UTILISATEUR">
+            <ClientLayout />
+          </RoleRoute>
+        }
+      >
+        <Route index element={<ClientDashboard />} />
+        <Route path="magasins" element={<ClientMagasinsPage />} />
+        <Route path="reservations" element={<ReservationsPage />} />
+      </Route>
+
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
