@@ -7,6 +7,8 @@ function Dashboard() {
   const { user } = useAuth();
 
   if (user?.role === 'ADMIN') return <Navigate to="/admin" replace />;
+  if (user?.role === 'GESTIONNAIRE') return <Navigate to="/manager" replace />;
+  if (user?.role === 'UTILISATEUR') return <Navigate to="/client" replace />;
 
   useEffect(() => {
     document.title = 'Tableau de bord | ToolShare';
